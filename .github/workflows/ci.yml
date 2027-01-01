@@ -1,0 +1,40 @@
+name: CI
+on: { push: { branches: [main], paths-ignore: ["**.md", "docs/**"] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  enonic:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { xp: ["8.0.2", "8.1.4"] } }
+    env: { XP: "${{ matrix.xp }}", STUDIO: "6.1.2" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - run: node --test test/*.test.mjs
+      - name: Build
+        run: |
+          mkdir -p out deploy
+          ./gradlew -q --no-daemon build && cp build/libs/*.jar out/ && ls -l build/libs
+          ./gradlew -q --no-daemon clean build -PforTests && cp build/libs/*.jar deploy/
+          curl -sfL -o deploy/contentstudio.jar "https://repo.enonic.com/public/com/enonic/app/contentstudio/$STUDIO/contentstudio-$STUDIO.jar"
+      - name: Start Enonic XP
+        run: |
+          touch sent.txt
+          (cd test && npm install --no-audit --no-fund && nohup node stand-in.mjs ../sent.txt > ../out/stand-in.log 2>&1 &)
+          docker run -d --name xp -p 8080:8080 --add-host stand-in:host-gateway \
+            -e XP_OPTS="-Dxp.suPassword={sha256}$(printf password | sha256sum | cut -d' ' -f1)" "enonic/xp:$XP-ubuntu"
+          sleep 20
+          echo 'apiKey = test-key' > ai.automatio.enonic.cfg
+          docker cp ai.automatio.enonic.cfg xp:/enonic-xp/home/config/
+          for jar in deploy/*.jar; do docker cp "$jar" xp:/enonic-xp/home/deploy/; done
+          for i in $(seq 1 40); do docker logs xp 2>&1 | grep -q "TEST content" && break; sleep 5; done
+          docker logs xp 2>&1 | grep "TEST content"
+      - name: The panel in Content Studio
+        run: cd test && node e2e.mjs ../out ../sent.txt "$(docker logs xp 2>&1 | grep -oP 'TEST content \K[0-9a-f-]{36}' | tail -1)"
+      - if: always()
+        run: docker logs xp 2>&1 | grep -vE "^\s+at " | tail -80
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.xp }}", path: out }

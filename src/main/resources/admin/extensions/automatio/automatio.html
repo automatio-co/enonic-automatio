@@ -1,0 +1,20 @@
+<widget id="automatio-widget">
+    <link rel="stylesheet" href="{{assets}}/automatio.css" type="text/css"/>
+    <div id="automatio" class="automatio" data-ask="{{ask}}" data-job="{{job}}" data-content="{{contentId}}" data-repository="{{repository}}">
+        {{^hasKey}}<p class="automatio-note">There is no API key yet. An administrator writes it in the file ai.automatio.enonic.cfg, see the <a href="https://github.com/automatio-co/enonic-automatio#set-up" target="_blank" rel="noopener">setup</a>.</p>{{/hasKey}}
+        {{#hasKey}}
+        <form>
+            <label><input type="radio" name="kind" value="research" checked/> Research a question</label>
+            <label><input type="radio" name="kind" value="check"/> Check facts</label>
+            <textarea name="text" rows="4" aria-label="Question" placeholder="What do you want to know?"></textarea>
+            <label><input type="checkbox" name="along"{{^contentId}} disabled{{/contentId}}/> Send the text of this content along</label>
+            <button type="submit">Ask</button>
+        </form>
+        <p class="automatio-state" role="status"></p>
+        <div class="automatio-answer"></div>
+        <button type="button" class="automatio-copy" hidden>Copy</button>
+        <p class="automatio-note">An AI agent at automatio.ai, a large language model with a web search, answers. Check the sources. Nothing is changed in your content.</p>
+        {{/hasKey}}
+    </div>
+    <script src="{{assets}}/automatio.js"></script>
+</widget>

@@ -1,0 +1,9 @@
+kind: "AdminExtension"
+title: "Automatio"
+description: "Research a question or check facts on the web"
+allow:
+  - "role:system.admin"
+  - "role:cms.admin"
+  - "role:cms.cm.app"
+interfaces:
+  - "contentstudio.contextpanel"

@@ -1,0 +1,21 @@
+.automatio { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; font-size: 14px; line-height: 1.45; }
+.automatio form { display: flex; flex-direction: column; gap: 8px; }
+.automatio label { display: flex; align-items: center; gap: 6px; }
+.automatio textarea { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid #888; border-radius: 4px; font: inherit; resize: vertical; }
+.automatio button { align-self: flex-start; padding: 6px 16px; border: 0; border-radius: 4px; background: #2c5fbd; color: #fff; font: inherit; cursor: pointer; }
+.automatio button[hidden] { display: none; }
+.automatio button:disabled { opacity: .5; cursor: default; }
+.automatio p { margin: 0; }
+.automatio-state:empty, .automatio-answer:empty { display: none; }
+.automatio-state.is-error { color: #b3261e; }
+.automatio-note { color: #666; font-size: 12px; }
+.automatio-answer { overflow-wrap: anywhere; }
+.automatio-answer > * { margin: 0 0 8px; }
+.automatio-answer h4 { font-size: 14px; }
+.automatio-answer ul, .automatio-answer ol { padding-left: 20px; }
+.automatio-answer li { display: list-item; margin: 0 0 4px; }
+.automatio-answer ul li { list-style: disc; }
+.automatio-answer ol li { list-style: decimal; }
+.automatio-answer a { color: #2c5fbd; text-decoration: underline; }
+.automatio-answer code { padding: 0 3px; background: rgba(0, 0, 0, .07); }
+.automatio-answer pre { overflow: auto; padding: 8px; background: rgba(0, 0, 0, .07); }

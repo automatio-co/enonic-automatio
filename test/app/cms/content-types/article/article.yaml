@@ -1,0 +1,10 @@
+kind: "ContentType"
+title: "Article"
+superType: "base:structured"
+form:
+  - type: "TextLine"
+    name: "intro"
+    label: "Introduction"
+  - type: "HtmlArea"
+    name: "body"
+    label: "Text"

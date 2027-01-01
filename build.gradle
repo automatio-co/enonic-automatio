@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'com.enonic.xp.app'
+}
+
+repositories {
+    mavenCentral()
+    xp.enonicRepo()
+}
+
+dependencies {
+    include xplibs.auth
+    include xplibs.content
+    include xplibs.context
+    include xplibs.grid
+    include 'com.enonic.lib:lib-http-client:4.1.0'
+    include 'com.enonic.lib:lib-mustache:3.1.0'
+    include 'com.enonic.lib:lib-router:4.1.0'
+    include 'com.enonic.lib:lib-static:3.1.0'
+}
+
+jar {
+    from('LICENSE.txt', 'NOTICE.txt') { into 'META-INF' }
+}
+
+// gradlew build -PforTests: with an article to work on, and the calls go to test/stand-in.mjs.
+if (project.hasProperty('forTests')) {
+    dependencies { include xplibs.project }
+    sourceSets.main.resources.srcDir 'test/app'
+    processResources {
+        filesMatching('lib/client.js') { filter { it.replace('https://automatio.ai/api/v1', 'http://stand-in:8099/api/v1') } }
+    }
+}

@@ -1,0 +1,9 @@
+Automatio for Enonic XP
+Copyright 2027 Automatio
+
+Licensed under the Apache License, Version 2.0 (LICENSE.txt).
+
+The application includes these libraries:
+
+- Enonic XP libraries lib-auth, lib-content, lib-context, lib-grid: GPL v3 with the linking exception of Enonic XP
+- com.enonic.lib:lib-http-client, lib-mustache, lib-router, lib-static: Apache License 2.0

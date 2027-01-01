@@ -1,0 +1,5 @@
+.gradle
+build
+.xp
+node_modules
+out
