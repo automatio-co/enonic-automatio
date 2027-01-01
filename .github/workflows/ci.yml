@@ -4,7 +4,6 @@ permissions: { contents: read }
 jobs:
   enonic:
     runs-on: ubuntu-latest
-    continue-on-error: true
     timeout-minutes: 30
     strategy: { fail-fast: false, matrix: { include: [{ xp: "8.0.2", studio: "6.0.4" }, { xp: "8.1.4", studio: "6.1.2" }] } }
     env: { XP: "${{ matrix.xp }}", STUDIO: "${{ matrix.studio }}" }

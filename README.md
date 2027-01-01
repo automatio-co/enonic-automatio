@@ -41,7 +41,7 @@ An editor sees only the answers to their own questions. The links in an answer a
 
 ## Limits
 
-- Tested by [CI](.github/workflows/ci.yml) in Enonic XP 8.0.2 and 8.1.4 with Content Studio 6.1.2, in the browser. The calls go to a stand-in there. Enonic XP 7 is not supported.
+- Tested by [CI](.github/workflows/ci.yml) in the browser: Enonic XP 8.0.2 with Content Studio 6.0.4, and 8.1.4 with 6.1.2. The calls go to a stand-in there. Enonic XP 7 is not supported.
 - An answer takes from some seconds to a few minutes. The panel can be closed meanwhile; the answer is there when the same content is opened again in the same browser tab, for a day.
 - The agent is a language model. It can be wrong, so check the sources.
 
