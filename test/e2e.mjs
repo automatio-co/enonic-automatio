@@ -37,10 +37,10 @@ try {
   await page.mouse.click(1402, 90); // the sign for the context panel
   await page.waitForTimeout(4000);
   await picture("details");
-  await page.getByText("Details", { exact: true }).last().click();
+  await page.locator("[id^=WidgetsSelector] [aria-label=Toggle], [id^=WidgetsSelector] ~ [aria-label=Toggle]").first().click();
   await page.waitForTimeout(1500);
   await picture("panels");
-  await page.getByText("Automatio", { exact: true }).last().click();
+  await page.getByRole("option", { name: "Automatio" }).click();
   const widget = page.locator("#automatio");
   await widget.locator("form").waitFor();
   await picture("widget");
