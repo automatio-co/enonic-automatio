@@ -16,8 +16,10 @@ jobs:
       - name: Build
         run: |
           mkdir -p out deploy
-          ./gradlew -q --no-daemon build && cp build/libs/*.jar out/ && ls -l build/libs
-          ./gradlew -q --no-daemon clean build -PforTests && cp build/libs/*.jar deploy/
+          ./gradlew -q --no-daemon build
+          cp build/libs/*.jar out/
+          ./gradlew -q --no-daemon clean build -PforTests
+          cp build/libs/*.jar deploy/; ls -l deploy
           curl -sfL -o deploy/contentstudio.jar "https://repo.enonic.com/public/com/enonic/app/contentstudio/$STUDIO/contentstudio-$STUDIO.jar"
       - name: Start Enonic XP
         run: |

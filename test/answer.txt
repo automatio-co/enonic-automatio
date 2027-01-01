@@ -1,1 +1,27 @@
-placeholder
+I checked the text's claims against public web pages only (read-only; no sign-ins, forms, or messages). Here is the verdict per statement.
+
+## What can be checked
+
+| # | Statement | Verdict |
+|---|-----------|---------|
+| 1 | "The Chain Bridge opened in 1849…" | **Confirmed** |
+| 2 | "…and was the first permanent bridge across the Danube in Hungary." | **Confirmed** |
+| 3 | "Its lions have no tongues, a popular story says." | **Confirmed as a popular story; contradicted as fact** |
+
+### 1–2. Opening year and "first permanent bridge" — confirmed
+- Wikipedia's article on the Széchenyi Chain Bridge states it verbatim: "Designed by English engineer William Tierney Clark and built by Scottish engineer Adam Clark, it was the first permanent bridge across the Danube in Hungary. It was opened in 1849." ([Wikipedia](https://en.wikipedia.org/wiki/Sz%C3%A9chenyi_Chain_Bridge))
+- Hungary's official tourism site [visithungary.com](https://visithungary.com/en/places-to-go/featured-destinations/budapests-first-permanent-danube-bridge-the-szechenyi-chain-bridge.html) calls it "Budapest's first permanent Danube bridge," built 1839–1849 and completed/inaugurated in 1849; other tourist sources phrase it the same way ([budapest.org](https://www.budapest.org/en/things-to-do-budapest/chain-bridge/), [ar-tour guide](https://app.ar-tour.com/guides/buda-in-budapest-1/chain-bridge-budapest.aspx)).
+- One nuance the text leaves out rather than contradicts: the bridge standing today is a post-WWII rebuild — retreating German troops blew it up in 1945 and the rebuilt bridge was handed over in 1949, a hundred years after the first inauguration ([visithungary.com](https://visithungary.com/en/places-to-go/featured-destinations/budapests-first-permanent-danube-bridge-the-szechenyi-chain-bridge.html), [PestBuda](https://pestbuda.hu/en/cikk/20210123_a_bridge_of_legends_mythbusting_the_stories_about_chain_bridge)). The 1849 opening refers to the original structure, as the text implies.
+
+### 3. The lions' tongues — the story exists, but it is false
+- The text's framing ("a popular story says") is accurate: visithungary.com calls it "the most famous legend circulating about the bridge" — the tale that sculptor János Marschalkó forgot the tongues and killed himself out of shame ([visithungary.com](https://visithungary.com/en/places-to-go/featured-destinations/budapests-first-permanent-danube-bridge-the-szechenyi-chain-bridge.html)).
+- The legend's content is contradicted by the sources. [PestBuda](https://pestbuda.hu/en/cikk/20210123_a_bridge_of_legends_mythbusting_the_stories_about_chain_bridge) (a local Budapest heritage outlet) answers the question "Do the lions have tongues?" plainly: "Yes" — and adds that the suicide anecdote is false and appears to be borrowed from an older Austrian story about an equestrian statue with a missing stirrup.
+- [visithungary.com](https://visithungary.com/en/places-to-go/featured-destinations/budapests-first-permanent-danube-bridge-the-szechenyi-chain-bridge.html) agrees: "this is indeed just a legend: the lions do in fact have tongues, and you can see them for yourself if you peek into the stone predators' mouths."
+- [hungaryexperience.com](https://www.hungaryexperience.com/en/the-chain-bridge-of-budapest-the-lions-tongue/) adds why the story stuck: the tongues are not visible from street level, and Marschalkó reportedly died of old age in 1877 — not in the Danube.
+
+## What I could not find or confirm
+- **No primary/archival source on the tongues.** The verdict rests on several independent secondary sources (a local heritage newspaper plus Hungarian tourism sites) that all agree; I did not find, and did not look for paywalled academic work behind, an archival study of the statues.
+- **When the lions were placed.** Sources disagree: PestBuda says contemporary newspapers show the lions were on the bridge at its 1849 opening, while hungaryexperience.com and others date their placement to 1852. This does not affect the checked statement, but the exact year is not settled by the pages I read.
+- **The exact opening day.** Some sources give 20 November 1849 ([hungaryexperience.com](https://www.hungaryexperience.com/en/the-chain-bridge-of-budapest-the-lions-tongue/), [roods.io](https://roods.io/cities/budapest/stories/the-chain-bridge)); Wikipedia's summary gives only the year. I did not independently corroborate the day beyond those two pages.
+
+**Bottom line:** statement 1 (year + "first permanent bridge in Hungary") is confirmed; the tongue claim is correctly presented as a popular story, and the sources say that story is untrue — the lions do have tongues.

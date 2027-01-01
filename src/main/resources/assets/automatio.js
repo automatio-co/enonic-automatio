@@ -38,6 +38,7 @@
         answer.textContent = '';
         let list = null;
         let code = null;
+        let table = null;
         source.split('\n').forEach((line) => {
             if (/^\s*```/.test(line)) {
                 code = code ? null : answer.appendChild(document.createElement('pre'));
@@ -46,6 +47,17 @@
             }
             if (code) {
                 code.append(line + '\n');
+                return;
+            }
+            const cells = /^\s*\|(.*)\|\s*$/.exec(line);
+            if (!cells) {
+                table = null;
+            } else if (/^[\s|:-]+$/.test(cells[1])) {
+                return;
+            } else {
+                list = null;
+                const row = (table || (table = answer.appendChild(document.createElement('table')))).insertRow();
+                cells[1].split('|').forEach((cell) => inline(row.appendChild(document.createElement(table.rows.length > 1 ? 'td' : 'th')), cell.trim()));
                 return;
             }
             const item = /^\s*(?:([-*+])|\d+[.)])\s+(.*)$/.exec(line);

@@ -19,3 +19,5 @@
 .automatio-answer a { color: #2c5fbd; text-decoration: underline; }
 .automatio-answer code { padding: 0 3px; background: rgba(0, 0, 0, .07); }
 .automatio-answer pre { overflow: auto; padding: 8px; background: rgba(0, 0, 0, .07); }
+.automatio-answer table { border-collapse: collapse; }
+.automatio-answer th, .automatio-answer td { padding: 4px 6px; border: 1px solid #ccc; text-align: left; vertical-align: top; }
