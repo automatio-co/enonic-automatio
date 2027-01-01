@@ -28,17 +28,19 @@ try {
   await page.locator("input[type=password]").press("Enter");
   await page.waitForTimeout(5000);
   await picture("home");
-  await page.goto(`${base}/admin/com.enonic.app.contentstudio/main#/magazine/edit/${article}`);
+  await page.goto(`${base}/admin/com.enonic.app.contentstudio/main#/magazine/browse`);
   await page.waitForTimeout(15000);
   await picture("studio");
 
-  await page.locator("#automatio form").waitFor({ timeout: 20000 }).catch(async () => {
-    // Opens the list of the panels and picks ours.
-    await page.getByText("Details", { exact: true }).last().click();
-    await page.waitForTimeout(1000);
-    await picture("panels");
-    await page.getByText("Automatio", { exact: true }).last().click();
-  });
+  await page.getByText("Two bridges, one day").first().click();
+  await page.waitForTimeout(3000);
+  await page.mouse.click(1402, 90); // the sign for the context panel
+  await page.waitForTimeout(4000);
+  await picture("details");
+  await page.getByText("Details", { exact: true }).last().click();
+  await page.waitForTimeout(1500);
+  await picture("panels");
+  await page.getByText("Automatio", { exact: true }).last().click();
   const widget = page.locator("#automatio");
   await widget.locator("form").waitFor();
   await picture("widget");
