@@ -20,7 +20,7 @@ dependencies {
 }
 
 processResources {
-    from('LICENSE.txt', 'NOTICE.txt') { into 'META-INF' }
+    from(['LICENSE.txt', 'NOTICE.txt']) { into 'META-INF' }
 }
 
 // gradlew build -PforTests: with an article to work on, and the calls go to test/stand-in.mjs.
