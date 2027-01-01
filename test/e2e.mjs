@@ -11,7 +11,7 @@ const ok = (what, isTrue, more = "") => {
 };
 const calls = () => fs.readFileSync(sent, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));
 const browser = await chromium.launch({ channel: "chrome" });
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
 const page = await context.newPage();
 page.setDefaultTimeout(60000);
 page.on("console", (message) => message.type() === "error" && console.log(`  page: ${message.text().slice(0, 300)}`));
@@ -34,7 +34,7 @@ try {
 
   await page.getByText("Two bridges, one day").first().click();
   await page.waitForTimeout(3000);
-  await page.mouse.click(1402, 90); // the sign for the context panel
+  await page.mouse.click(1562, 90); // the sign for the context panel
   await page.waitForTimeout(4000);
   await picture("details");
   await page.locator("[id^=WidgetsSelector] [aria-label=Toggle], [id^=WidgetsSelector] ~ [aria-label=Toggle]").first().click();

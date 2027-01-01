@@ -6,8 +6,8 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { xp: ["8.0.2", "8.1.4"] } }
-    env: { XP: "${{ matrix.xp }}", STUDIO: "6.1.2" }
+    strategy: { fail-fast: false, matrix: { include: [{ xp: "8.0.2", studio: "6.0.4" }, { xp: "8.1.4", studio: "6.1.2" }] } }
+    env: { XP: "${{ matrix.xp }}", STUDIO: "${{ matrix.studio }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
